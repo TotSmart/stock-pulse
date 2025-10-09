@@ -1,4 +1,4 @@
-# StockPulse
+# AlgoChirp
 
 Enterprise-grade Next.js 15 + React 19 + TypeScript stock market tracking application with comprehensive TypeScript utilities, Vercel deployment, and PWA capabilities.
 
@@ -63,7 +63,7 @@ Enterprise-grade Next.js 15 + React 19 + TypeScript stock market tracking applic
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd stock-pulse
+   cd algochirp
    ```
 
 2. **Install dependencies**
@@ -120,11 +120,11 @@ Create environment files for different stages. See `.env.example` for all availa
 #### Development (`.env.local`)
 ```env
 # =============================================================================
-# StockPulse Environment Configuration
+# AlgoChirp Environment Configuration
 # =============================================================================
 
 # 🌐 PUBLIC VARIABLES (Client-side accessible)
-NEXT_PUBLIC_APP_NAME=StockPulse
+NEXT_PUBLIC_APP_NAME=AlgoChirp
 NEXT_PUBLIC_APP_VERSION=1.0.0
 NEXT_PUBLIC_FEATURE_PORTFOLIO=true
 NEXT_PUBLIC_FEATURE_ALERTS=true
@@ -159,7 +159,7 @@ You'll need API keys from:
 ## 🏗️ Project Structure
 
 ```
-stock-pulse/
+algochirp/
 ├── app/                           # Next.js 15 App Router
 │   ├── api/                      # API routes
 │   │   ├── health/              # Health check endpoint
@@ -232,7 +232,7 @@ stock-pulse/
 
 ### Feature-Based Module Organization
 
-StockPulse follows an enterprise-level architecture with clear separation of concerns:
+AlgoChirp follows an enterprise-level architecture with clear separation of concerns:
 
 #### Core Modules (`/src/core/`)
 - **Types** - Centralized TypeScript definitions with comprehensive utility types
@@ -391,7 +391,7 @@ See [Vercel Deployment Guide](./docs/VERCEL-DEPLOYMENT.md) for detailed instruct
 - **Manual Restart** - Help button (?) in header allows users to replay the tour anytime
 
 ### Tour Coverage
-1. **Welcome & Introduction** - Overview of StockPulse functionality
+1. **Welcome & Introduction** - Overview of AlgoChirp functionality
 2. **Add Stock Button** - How to open the stock form sidebar
 3. **Stock Search** - Using the search functionality to find any stock
 4. **Price Alerts** - Setting up custom price alert thresholds
@@ -494,7 +494,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🆘 Support
 
-- [GitHub Issues](https://github.com/your-username/stock-pulse/issues)
+- [GitHub Issues](https://github.com/your-username/algochirp/issues)
 - [Documentation](./docs/)
 - [Contributing Guide](CONTRIBUTING.md)
 
@@ -593,7 +593,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 1. **Initial Setup**
    ```bash
    git clone <repository>
-   cd stock-pulse
+   cd algochirp
    pnpm install
    cp .env.example .env.local
    # Add your FINNHUB_API_KEY to .env.local

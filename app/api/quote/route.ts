@@ -7,6 +7,7 @@ import {
   validateApiKey, 
   validateRequiredParam 
 } from '@/core/utils/apiResponse';
+import { EXTERNAL_APIS } from '@/core/constants/constants';
 
 export async function GET(request: NextRequest) {
   try {
@@ -18,30 +19,78 @@ export async function GET(request: NextRequest) {
     if (paramError) return paramError;
 
     // Validate API key
-    const apiKey = process.env.FINNHUB_API_KEY;
-    const keyError = validateApiKey(apiKey, 'Finnhub');
+    const apiKey = EXTERNAL_APIS.POLYGON.API_KEY;
+    const keyError = validateApiKey(apiKey, 'Polygon');
     if (keyError) return keyError;
 
-    const response = await fetch(
-      `https://finnhub.io/api/v1/quote?symbol=${symbol}&token=${apiKey}`,
-      {
-        headers: {
-          'X-Finnhub-Token': apiKey!,
-        },
+    // Get today's date in YYYY-MM-DD format
+    const today = new Date().toISOString().split('T')[0];
+    const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+    
+    // Try today first, then yesterday as fallback
+    let data;
+    let response;
+    
+    try {
+      response = await fetch(
+        `${EXTERNAL_APIS.POLYGON.BASE_URL}/v1/open-close/${symbol}/${today}?apiKey=${apiKey}`,
+        {
+          headers: {
+            'Accept': 'application/json',
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`Polygon API error: ${response.statusText}`);
       }
-    );
 
-    if (!response.ok) {
-      throw new Error(`Finnhub API error: ${response.statusText}`);
+      data = await response.json();
+      
+      // If today's data is not available, try yesterday
+      if (data.status !== 'OK' || data.close === null || data.close === undefined) {
+        console.log(`No data for ${today}, trying ${yesterday}`);
+        
+        response = await fetch(
+          `${EXTERNAL_APIS.POLYGON.BASE_URL}/v1/open-close/${symbol}/${yesterday}?apiKey=${apiKey}`,
+          {
+            headers: {
+              'Accept': 'application/json',
+            },
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(`Polygon API error: ${response.statusText}`);
+        }
+
+        data = await response.json();
+      }
+    } catch (error) {
+      // If today fails, try yesterday
+      console.log(`Error fetching data for ${today}, trying ${yesterday}:`, error);
+      
+      response = await fetch(
+        `${EXTERNAL_APIS.POLYGON.BASE_URL}/v1/open-close/${symbol}/${yesterday}?apiKey=${apiKey}`,
+        {
+          headers: {
+            'Accept': 'application/json',
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`Polygon API error: ${response.statusText}`);
+      }
+
+      data = await response.json();
     }
-
-    const data = await response.json();
     
     // Debug logging (can be removed in production)
-    console.debug('Finnhub response for', symbol, ':', data);
+    console.debug('Polygon response for', symbol, ':', data);
     
-    // Check if we have valid data from Finnhub
-    if (data.c === null || data.c === undefined) {
+    // Check if we have valid data from Polygon
+    if (data.status !== 'OK' || data.close === null || data.close === undefined) {
       return createErrorResponse(
         'No valid quote data available for this symbol',
         404,
@@ -49,15 +98,19 @@ export async function GET(request: NextRequest) {
       );
     }
     
+    // Calculate change and percent change
+    const change = data.close - data.open;
+    const percentChange = data.open !== 0 ? (change / data.open) * 100 : 0;
+    
     const quoteData = {
       symbol: symbol!,
-      current: data.c,
-      change: data.d || 0,
-      percentChange: data.dp || 0,
-      high: data.h || data.c,
-      low: data.l || data.c,
-      open: data.o || data.c,
-      previousClose: data.pc || data.c,
+      current: data.close,
+      change: change,
+      percentChange: percentChange,
+      high: data.high,
+      low: data.low,
+      open: data.open,
+      previousClose: data.close, // Use close as previous close for now
       timestamp: Date.now()
     };
     

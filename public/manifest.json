@@ -1,6 +1,6 @@
 {
-  "name": "StockPulse - Stock Market Tracker",
-  "short_name": "StockPulse",
+  "name": "AlgoChirp - Stock Market Tracker",
+  "short_name": "AlgoChirp",
   "description": "Real-time stock market tracking and portfolio management",
   "start_url": "/",
   "scope": "/",
@@ -9,7 +9,6 @@
   "theme_color": "#000000",
   "background_color": "#ffffff",
   "categories": ["finance", "business", "productivity"],
-  "prefer_related_applications": false,
   "edge_side_panel": {
     "preferred_width": 400
   },
@@ -96,7 +95,7 @@
     "badge": "/icons/icon-72x72.svg",
     "icon": "/icons/icon-192x192.svg",
     "lang": "en",
-    "tag": "stockpulse-notification",
+    "tag": "algochirp-notification",
     "vibrate": [200, 100, 200],
     "requireInteraction": true,
     "silent": false
@@ -106,7 +105,7 @@
   ],
   "protocol_handlers": [
     {
-      "protocol": "web+stockpulse",
+      "protocol": "web+algochirp",
       "url": "/?symbol=%s"
     }
   ]

@@ -9,6 +9,7 @@
 export { StockForm } from './StockForm';
 export { StockCard } from './StockCard';
 export { StockCards } from './StockCards';
+export { StockTable } from './StockTable';
 export { StockChart } from './StockChart';
 export { StockSearch } from './StockSearch';
 export { InfiniteStockSelector } from './InfiniteStockSelector';

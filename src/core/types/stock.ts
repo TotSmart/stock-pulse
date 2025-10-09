@@ -98,7 +98,7 @@ export type WebSocketStatus = 'disconnected' | 'connecting' | 'connected' | 'err
 /**
  * Refresh time intervals for live data
  */
-export type RefreshInterval = '30s' | '1m' | '2m' | '5m' | '10m' | '30m' | '1h';
+export type RefreshInterval = '5s' | '15s' | '30s' | '1m' | '2m' | '5m' | '10m' | '30m' | '1h';
 
 /**
  * Refresh interval configuration
@@ -113,6 +113,8 @@ export interface RefreshIntervalConfig {
  * Available refresh intervals for live data (Conservative for API rate limits)
  */
 export const REFRESH_INTERVALS: RefreshIntervalConfig[] = [
+  { value: '5s', label: '5 seconds', milliseconds: 5 * 1000 },
+  { value: '15s', label: '15 seconds', milliseconds: 15 * 1000 },
   { value: '30s', label: '30 seconds', milliseconds: 30 * 1000 },
   { value: '1m', label: '1 minute', milliseconds: 60 * 1000 },
   { value: '2m', label: '2 minutes', milliseconds: 2 * 60 * 1000 },

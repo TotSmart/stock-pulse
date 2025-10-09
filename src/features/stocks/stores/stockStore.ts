@@ -330,8 +330,8 @@ export const useStockStore = create<StockStoreState>()(
         let intervalMs = intervalConfig?.milliseconds || 120000; // Default to 2 minutes to respect rate limits
         
         // Enforce minimum interval based on number of watched stocks to respect API limits
-        // Finnhub free tier: ~60 calls/minute, so with N stocks we need at least N seconds between calls
-        const minIntervalMs = Math.max(state.watchedStocks.length * 1000, 30000); // Minimum 30s, or 1s per stock
+        // Polygon API: Allow faster intervals, but still respect reasonable limits
+        const minIntervalMs = Math.max(state.watchedStocks.length * 500, 5000); // Minimum 5s, or 0.5s per stock
         if (intervalMs < minIntervalMs) {
           intervalMs = minIntervalMs;
           console.log(`⚠️ Increasing refresh interval to ${intervalMs/1000}s to respect API limits with ${state.watchedStocks.length} stocks`);

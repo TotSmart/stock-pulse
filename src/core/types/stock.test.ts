@@ -324,16 +324,16 @@ describe('Stock Types', () => {
         expect(typeof STORAGE_KEYS.VERSION).toBe('string');
       });
 
-      it('should have stockpulse prefixed keys', () => {
+      it('should have algochirp prefixed keys', () => {
         Object.values(STORAGE_KEYS).forEach((key) => {
-          expect(key).toMatch(/^stockpulse_/);
+          expect(key).toMatch(/^algochirp_/);
         });
       });
 
       it('should have expected key values', () => {
-        expect(STORAGE_KEYS.WATCHED_STOCKS).toBe('stockpulse_watched_stocks');
-        expect(STORAGE_KEYS.LAST_SYNC).toBe('stockpulse_last_sync');
-        expect(STORAGE_KEYS.VERSION).toBe('stockpulse_version');
+        expect(STORAGE_KEYS.WATCHED_STOCKS).toBe('algochirp_watched_stocks');
+        expect(STORAGE_KEYS.LAST_SYNC).toBe('algochirp_last_sync');
+        expect(STORAGE_KEYS.VERSION).toBe('algochirp_version');
       });
     });
 
@@ -355,7 +355,7 @@ describe('Stock Types', () => {
 
     describe('REFRESH_INTERVALS', () => {
       it('should contain expected interval options', () => {
-        const expectedValues: RefreshInterval[] = ['30s', '1m', '2m', '5m', '10m', '30m', '1h'];
+        const expectedValues: RefreshInterval[] = ['5s', '15s', '30s', '1m', '2m', '5m', '10m', '30m', '1h'];
         
         expectedValues.forEach((value) => {
           const config = REFRESH_INTERVALS.find(interval => interval.value === value);
@@ -382,6 +382,8 @@ describe('Stock Types', () => {
 
       it('should have correct millisecond calculations', () => {
         const expectations = [
+          { value: '5s', ms: 5 * 1000 },
+          { value: '15s', ms: 15 * 1000 },
           { value: '30s', ms: 30 * 1000 },
           { value: '1m', ms: 60 * 1000 },
           { value: '2m', ms: 2 * 60 * 1000 },

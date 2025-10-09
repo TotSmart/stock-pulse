@@ -23,6 +23,10 @@ export const EXTERNAL_APIS = {
     BASE_URL: 'https://finnhub.io/api/v1',
     API_KEY: process.env.FINNHUB_API_KEY,
   },
+  POLYGON: {
+    BASE_URL: 'https://api.polygon.io',
+    API_KEY: process.env.POLYGON_API_KEY || '6x8H2gjL6Q8469damha9hypLN4IcodYs',
+  },
 } as const;
 
 /**
@@ -45,17 +49,17 @@ export const ROUTES = {
  * Local storage keys (consolidated from multiple files)
  */
 export const STORAGE_KEYS = {
-  USER_PREFERENCES: 'stockpulse_user_preferences',
-  PORTFOLIO_DATA: 'stockpulse_portfolio_data',
-  WATCHLIST_DATA: 'stockpulse_watchlist_data', 
-  WATCHED_STOCKS: 'stockpulse_watched_stocks',
-  THEME: 'stockpulse_theme',
-  AUTH_TOKEN: 'stockpulse_auth_token',
-  REFRESH_TOKEN: 'stockpulse_refresh_token',
-  LAST_SYNC: 'stockpulse_last_sync',
-  VERSION: 'stockpulse_version',
-  NOTIFICATIONS: 'stockpulse_notifications',
-  SIDEBAR_STATE: 'stockpulse_sidebar_state',
+  USER_PREFERENCES: 'algochirp_user_preferences',
+  PORTFOLIO_DATA: 'algochirp_portfolio_data',
+  WATCHLIST_DATA: 'algochirp_watchlist_data', 
+  WATCHED_STOCKS: 'algochirp_watched_stocks',
+  THEME: 'algochirp_theme',
+  AUTH_TOKEN: 'algochirp_auth_token',
+  REFRESH_TOKEN: 'algochirp_refresh_token',
+  LAST_SYNC: 'algochirp_last_sync',
+  VERSION: 'algochirp_version',
+  NOTIFICATIONS: 'algochirp_notifications',
+  SIDEBAR_STATE: 'algochirp_sidebar_state',
 } as const;
 
 /**

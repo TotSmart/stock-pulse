@@ -1,7 +1,7 @@
 {
-  "name": "stock-pulse",
+  "name": "algochirp",
   "version": "1.0.0",
-  "description": "Enterprise-grade Next.js 15 + React 19 + TypeScript stock watcher application",
+  "description": "Enterprise-grade Next.js 15 + React 19 + TypeScript stock watcher application - AlgoChirp",
   "type": "module",
   "private": true,
   "scripts": {

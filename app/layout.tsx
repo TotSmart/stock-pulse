@@ -10,13 +10,13 @@ import { ErrorBoundaryWrapper } from '../src/shared/components/ErrorBoundaryWrap
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'StockPulse - Real-time Stock Market Tracker',
+  title: 'AlgoChirp - Real-time Stock Market Tracker',
   description: 'Track stocks, manage portfolios, and stay updated with real-time market data',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'StockPulse',
+    title: 'AlgoChirp',
   },
   icons: {
     icon: '/icons/icon-192x192.svg',
@@ -39,10 +39,10 @@ export default function RootLayout({
   return (
     <html lang='en'>
       <head>
-        <meta name='application-name' content='StockPulse' />
+        <meta name='application-name' content='AlgoChirp' />
         <meta name='apple-mobile-web-app-capable' content='yes' />
         <meta name='apple-mobile-web-app-status-bar-style' content='default' />
-        <meta name='apple-mobile-web-app-title' content='StockPulse' />
+        <meta name='apple-mobile-web-app-title' content='AlgoChirp' />
         <meta name='format-detection' content='telephone=no' />
         <meta name='mobile-web-app-capable' content='yes' />
         <meta name='msapplication-config' content='/browserconfig.xml' />
